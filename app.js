@@ -41,6 +41,7 @@ const weatherCode = new Map([
 let timer;
 let countdown;
 let nextRefreshAt = Date.now() + REFRESH_MS;
+const VISITOR_COUNT_KEY = "hua-hin-weather-visitor-count";
 
 const $ = (id) => document.getElementById(id);
 
@@ -189,6 +190,7 @@ function renderZones(data) {
     const avgTemp = items.reduce((sum, item) => sum + item.current.temperature_2m, 0) / items.length;
     const maxRain = Math.max(...items.map((item) => item.current.precipitation || 0));
     const maxWind = Math.max(...items.map((item) => item.current.wind_speed_10m || 0));
+    const tambonNames = items.map((item) => item.place.name.replace(/^ตำบล/, ""));
     return `
       <article class="zone-card">
         <h3>${zone}</h3>
@@ -196,6 +198,9 @@ function renderZones(data) {
         <div class="reading">
           <strong>${fmtNumber(avgTemp, "°C", 1)}</strong>
           <span>${items.length} ตำบล</span>
+        </div>
+        <div class="zone-tambons" aria-label="ตำบลในโซน ${zone}">
+          ${tambonNames.map((name) => `<span>${name}</span>`).join("")}
         </div>
         <div class="chips">
           <span class="chip">ลมสูงสุด ${fmtNumber(maxWind, " กม./ชม.")}</span>
@@ -274,8 +279,7 @@ function renderMarine(data) {
 }
 
 function setLoading(isLoading) {
-  $("refreshButton").disabled = isLoading;
-  $("refreshButton").textContent = isLoading ? "กำลังโหลด..." : "รีเฟรชตอนนี้";
+  document.body.classList.toggle("is-loading", isLoading);
 }
 
 function updateCountdown() {
@@ -283,6 +287,20 @@ function updateCountdown() {
   const minutes = Math.floor(remaining / 60000);
   const seconds = Math.floor((remaining % 60000) / 1000);
   $("nextUpdate").textContent = `รอบถัดไปใน ${minutes}:${String(seconds).padStart(2, "0")} นาที`;
+}
+
+function getVisitorCount() {
+  return Number(localStorage.getItem(VISITOR_COUNT_KEY) || 0);
+}
+
+function setVisitorCount(count) {
+  localStorage.setItem(VISITOR_COUNT_KEY, String(count));
+  $("visitorCount").textContent = count.toLocaleString(locale);
+}
+
+function initVisitorCounter() {
+  if (!$("visitorCount")) return;
+  setVisitorCount(getVisitorCount() + 1);
 }
 
 async function loadAll() {
@@ -314,11 +332,7 @@ document.querySelectorAll(".accordion").forEach((section) => {
   section.open = false;
 });
 
-$("refreshButton").addEventListener("click", (event) => {
-  event.preventDefault();
-  event.stopPropagation();
-  loadAll();
-});
+initVisitorCounter();
 loadAll();
 timer = window.setInterval(loadAll, REFRESH_MS);
 countdown = window.setInterval(updateCountdown, 1000);
