@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>หัวหินวันนี้</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700;800&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Hua Hin Weather Watch</p>
+          <h1>หัวหินวันนี้</h1>
+          <p class="lede">
+            อากาศทะเล ลม ฝน และน้ำขึ้นน้ำลงของหัวหิน จังหวัดประจวบคีรีขันธ์ อัปเดตอัตโนมัติทุก 10 นาที
+          </p>
+        </div>
+        <div class="hero-side">
+          <div class="hero-panel" aria-live="polite">
+            <span class="label">อัปเดตล่าสุด</span>
+            <strong id="lastUpdated">กำลังโหลด...</strong>
+            <span id="nextUpdate">รอบถัดไปใน 10:00 นาที</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-strip" id="overview" aria-live="polite">
+        <div class="metric">
+          <span>อุณหภูมิเฉลี่ย</span>
+          <strong id="mainTemp">--</strong>
+        </div>
+        <div class="metric">
+          <span>ลม</span>
+          <strong id="mainWind">--</strong>
+        </div>
+        <div class="metric">
+          <span>โอกาสฝน</span>
+          <strong id="mainRainChance">--</strong>
+        </div>
+        <div class="metric">
+          <span>อากาศ</span>
+          <strong id="mainCondition">--</strong>
+        </div>
+        <div class="metric">
+          <span>ฝน</span>
+          <strong id="mainRain">--</strong>
+        </div>
+      </section>
+
+      <section class="accordion-stack">
+        <details class="accordion">
+          <summary>
+            <span>
+              <small>พื้นที่</small>
+              สภาพอากาศแต่ละโซน
+            </span>
+          </summary>
+          <section class="zone-grid" id="zones"></section>
+        </details>
+
+        <details class="accordion">
+          <summary>
+            <span>
+              <small>ตำบล</small>
+              รายละเอียดรายตำบล
+            </span>
+            <button id="refreshButton" type="button">รีเฟรช</button>
+          </summary>
+          <section class="tambon-grid" id="tambons" aria-live="polite"></section>
+        </details>
+
+        <details class="accordion">
+          <summary>
+            <span>
+              <small>ทะเลหัวหิน</small>
+              น้ำขึ้นน้ำลงและสภาพทะเล
+            </span>
+          </summary>
+          <div class="tide-layout">
+            <div class="tide-card">
+              <span class="label">ระดับน้ำทะเลปัจจุบัน</span>
+              <strong id="seaLevel">--</strong>
+              <p id="seaNote">คำนวณจากระดับน้ำทะเลอ้างอิงค่าเฉลี่ย ไม่ใช่ตารางน้ำของกรมอุทกศาสตร์</p>
+            </div>
+            <div class="tide-card">
+              <span class="label">น้ำขึ้นถัดไป</span>
+              <strong id="nextHigh">--</strong>
+              <p id="nextHighValue">--</p>
+            </div>
+            <div class="tide-card">
+              <span class="label">น้ำลงถัดไป</span>
+              <strong id="nextLow">--</strong>
+              <p id="nextLowValue">--</p>
+            </div>
+            <div class="tide-card">
+              <span class="label">คลื่น</span>
+              <strong id="waveHeight">--</strong>
+              <p id="seaTemp">--</p>
+            </div>
+          </div>
+          <div class="timeline" id="tideTimeline"></div>
+        </details>
+      </section>
+
+      <footer>
+        ข้อมูลจาก Open-Meteo Forecast API และ Marine API ดึงซ้ำทุก 10 นาทีเมื่อเปิดหน้านี้
+      </footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
